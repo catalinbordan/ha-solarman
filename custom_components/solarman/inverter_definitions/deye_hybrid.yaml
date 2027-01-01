@@ -370,6 +370,11 @@ parameters:
         rule: 1
         registers: [0x00BA]
         icon: "mdi:solar-power-variant"
+        validation:
+          min: 0
+          max: 30000
+          dev: 10000
+          invalidate_all: 2
 
       - name: "PV2 Power"
         alt: DC2 Power
@@ -380,6 +385,11 @@ parameters:
         rule: 1
         registers: [0x00BB]
         icon: "mdi:solar-power-variant"
+        validation:
+          min: 0
+          max: 30000
+          dev: 10000
+          invalidate_all: 2
 
       - name: "PV3 Power"
         alt: DC3 Power
@@ -390,6 +400,11 @@ parameters:
         rule: 1
         registers: [0x00BC]
         icon: "mdi:solar-power-variant"
+        validation:
+          min: 0
+          max: 30000
+          dev: 10000
+          invalidate_all: 2
 
       - name: "PV4 Power"
         alt: DC4 Power
@@ -399,6 +414,11 @@ parameters:
         uom: "W"
         rule: 1
         registers: [0x00BD]
+        validation:
+          min: 0
+          max: 30000
+          dev: 10000
+          invalidate_all: 2
         icon: "mdi:solar-power-variant"
 
   - group: Meter
@@ -601,6 +621,9 @@ parameters:
             registers: [0x0046]
           - operator: subtract
             registers: [0x0054]
+        validation:
+          dev: 1
+          invalidate_all: 2
 
       - name: Total Losses
         description: Includes total consumption of the inverter device itself as well AC/DC conversion losses
@@ -626,7 +649,9 @@ parameters:
           - operator: subtract
             registers: [0x0055, 0x0056]
         validation:
-          min: 0
+          min: 1
+          dev: 1
+          invalidate_all: 2
 
   - group: Battery
     items:
@@ -638,6 +663,11 @@ parameters:
         rule: 1
         offset: 1000
         registers: [0x00B6]
+        validation:
+          min: -40
+          max: 100
+          dev: 15
+          invalidate_all: 2
 
       - name: "Battery Voltage"
         class: "voltage"
@@ -646,6 +676,10 @@ parameters:
         scale: 0.01
         rule: 1
         registers: [0x00B7]
+        validation:
+          max: 100
+          dev: 10
+          invalidate_all: 2
 
       - name: "Battery"
         class: "battery"
@@ -659,6 +693,8 @@ parameters:
         validation:
           min: 0
           max: 101
+          dev: 20
+          invalidate_all: 2
         attributes:
           [
             "Battery BMS SOC",
@@ -690,6 +726,11 @@ parameters:
         rule: 2
         registers: [0x00BE]
         attributes: [inverse]
+        validation:
+          lookup: "device_rated_power_sensor"
+          scale: 2
+          dev: 10000
+          invalidate_all: 2
 
       - name: "Battery Current"
         class: "current"
@@ -797,6 +838,11 @@ parameters:
         scale: [1, 10, 10] # out of date docs
         registers: [0x00A7]
         icon: "mdi:transmission-tower"
+        validation:
+          min: -30000
+          max: 30000
+          dev: 10000
+          invalidate_all: 2
 
       - name: "Grid L2 Power"
         l: 2
@@ -807,6 +853,11 @@ parameters:
         scale: [1, 10, 10] # out of date docs
         registers: [0x00A8]
         icon: "mdi:transmission-tower"
+        validation:
+          min: -30000
+          max: 30000
+          dev: 10000
+          invalidate_all: 2
 
       - name: "Grid Power"
         l: 1
@@ -818,6 +869,20 @@ parameters:
         registers: [0x00A9]
         icon: "mdi:transmission-tower"
         attributes: [inverse]
+        validation:
+          min: -30000
+          max: 30000
+          dev: 10000
+          invalidate_all: 2
+
+      - name: "Grid Reactive Power"
+        description: "V120 reg 492"
+        class: "reactive_power"
+        state_class: "measurement"
+        uom: "var"
+        rule: 2
+        registers: [0x01EC]
+        icon: "mdi:transmission-tower"
 
       - name: "Grid Reactive Power"
         description: "V120 reg 492"
@@ -857,6 +922,11 @@ parameters:
         scale: [1, 10, 10] # out of date docs
         registers: [0x00AA]
         icon: "mdi:transmission-tower"
+        validation:
+          min: -30000
+          max: 30000
+          dev: 10000
+          invalidate_all: 2
 
       - name: "External CT2 Power"
         l: 2
@@ -867,6 +937,11 @@ parameters:
         scale: [1, 10, 10] # out of date docs
         registers: [0x00AB]
         icon: "mdi:transmission-tower"
+        validation:
+          min: -30000
+          max: 30000
+          dev: 10000
+          invalidate_all: 2
 
       - name: "External Power"
         l: 1
@@ -877,6 +952,11 @@ parameters:
         scale: [1, 10, 10] # out of date docs
         registers: [0x00AC]
         icon: "mdi:transmission-tower"
+        validation:
+          min: -30000
+          max: 30000
+          dev: 10000
+          invalidate_all: 2
 
   - group: Load
     items:
@@ -906,6 +986,11 @@ parameters:
         rule: 2
         scale: [1, 10, 10] # out of date docs
         registers: [0x00B0]
+        validation:
+          min: -30000
+          max: 30000
+          dev: 10000
+          invalidate_all: 2
 
       - name: "Load L2 Power"
         l: 2
@@ -915,6 +1000,11 @@ parameters:
         rule: 2
         scale: [1, 10, 10] # out of date docs
         registers: [0x00B1]
+        validation:
+          min: -30000
+          max: 30000
+          dev: 10000
+          invalidate_all: 2
 
       - name: "Load Power"
         l: 1
@@ -924,6 +1014,21 @@ parameters:
         rule: 2
         scale: [1, 10, 10] # out of date docs
         registers: [0x00B2]
+        validation:
+          min: -30000
+          max: 30000
+          dev: 10000
+          invalidate_all: 2
+
+      - name: "Load UPS Power"
+        description: "Power on the LOAD (UPS/backup) port alone, excluding loads behind the CT on the grid side. Same register as Load L1 Current, which on current firmware carries this power"
+        l: 1
+        class: "power"
+        state_class: "measurement"
+        uom: "W"
+        rule: 2
+        scale: [1, 10, 10] # out of date docs
+        registers: [0x00B3]
 
       - name: "Load UPS Power"
         description: "Power on the LOAD (UPS/backup) port alone, excluding loads behind the CT on the grid side. Same register as Load L1 Current, which on current firmware carries this power"
@@ -988,6 +1093,10 @@ parameters:
         rule: 1
         registers: [0x009A]
         icon: "mdi:transmission-tower"
+        validation:
+          max: 350
+          dev: 60
+          invalidate_all: 2
 
       - name: "Output L2 Voltage"
         l: 2
@@ -998,6 +1107,10 @@ parameters:
         rule: 1
         registers: [0x009B]
         icon: "mdi:transmission-tower"
+        validation:
+          max: 350
+          dev: 60
+          invalidate_all: 2
 
       - name: "Output Voltage"
         l: 2
@@ -1008,6 +1121,10 @@ parameters:
         rule: 1
         registers: [0x009C]
         icon: "mdi:transmission-tower"
+        validation:
+          max: 350
+          dev: 60
+          invalidate_all: 2
 
       - name: "Output L1 Current"
         l: 1
@@ -1033,6 +1150,11 @@ parameters:
         uom: "W"
         rule: 2
         registers: [0x00AD]
+        validation:
+          lookup: "device_rated_power_sensor"
+          scale: 2
+          dev: 10000
+          invalidate_all: 2
 
       - name: "Output L2 Power"
         l: 2
@@ -1041,6 +1163,11 @@ parameters:
         uom: "W"
         rule: 2
         registers: [0x00AE]
+        validation:
+          lookup: "device_rated_power_sensor"
+          scale: 2
+          dev: 10000
+          invalidate_all: 2
 
       - name: "Power"
         class: "power"
@@ -1071,6 +1198,11 @@ parameters:
           - operator: subtract
             signed:
             registers: [0x00AF]
+        validation:
+          lookup: "device_rated_power_sensor"
+          scale: 0.5
+          dev: 3000
+          invalidate_all: 2
 
       - name: "DC Temperature"
         class: "temperature"
@@ -1111,6 +1243,11 @@ parameters:
         uom: "W"
         rule: 2
         registers: [0x00A6]
+        validation:
+          min: 0
+          max: 30000
+          dev: 10000
+          invalidate_all: 2
 
       - name: "Generator Voltage"
         name_lookup: "io_mode_select"
