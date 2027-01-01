@@ -124,9 +124,8 @@ class SolarmanBatterySensor(SolarmanSensor):
             self._attr_extra_state_attributes = self._attr_extra_state_attributes | { "Nominal Voltage": battery_nominal_voltage, "Life Cycle Rating": battery_life_cycle_rating }
 
 class SolarmanBatteryCapacitySensor(SolarmanRestoreSensor):
-    # Up to 1000 samples each, together close to the recorder's 16 KB attribute limit. They are restored on startup
-    # from the restore state, so the recorder doesn't need them.
-    _unrecorded_attributes = frozenset({"samples", "states"})
+    # Keys of other entities read from the coordinator data, requested while this entity is enabled
+    DEPENDS_ON = {"battery_capacity_sensor": ("battery_power_sensor", "battery_sensor", "total_battery_charge_sensor", "total_battery_discharge_sensor")}
 
     def __init__(self, coordinator, sensor):
         super().__init__(coordinator, sensor)
@@ -179,6 +178,14 @@ class SolarmanBatteryCapacitySensor(SolarmanRestoreSensor):
             self.set_state(get_number(sum(x[0] for x in self._samples) * 100 / soc_sum, self._digits))
 
 class SolarmanBatteryCustomSensor(SolarmanSensor):
+    # Keys of other entities read from the coordinator data, requested while this entity is enabled
+    DEPENDS_ON = {
+        "battery_soh_sensor": ("total_battery_charge_sensor", "battery_capacity_number", "battery_corrected_capacity_sensor"),
+        "battery_state_sensor": ("battery_power_sensor",),
+        "today_battery_life_cycles_sensor": ("today_battery_charge_sensor", "battery_capacity_number", "battery_corrected_capacity_sensor"),
+        "total_battery_life_cycles_sensor": ("total_battery_charge_sensor", "battery_capacity_number", "battery_corrected_capacity_sensor")
+    }
+
     def __init__(self, coordinator, sensor, battery_nominal_voltage, battery_life_cycle_rating):
         super().__init__(coordinator, sensor)
         self._digits = sensor.get(DIGITS, DEFAULT_[DIGITS])

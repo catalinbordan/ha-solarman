@@ -109,12 +109,7 @@ TIMINGS_INTERVAL = 5
 TIMINGS_INTERVAL_SCALE = 1
 TIMINGS_UPDATE_INTERVAL = timedelta(seconds = TIMINGS_INTERVAL * TIMINGS_INTERVAL_SCALE)
 
-# Connection resilience (pysolarman)
-#
-CONNECT_ATTEMPTS = 3 # Reconnect attempts while a request is waiting for a response
-CONNECT_BACKOFF = .5 # First delay between reconnect attempts, doubled each time
-FAILURE_BACKOFF_BASE = 10 # After a timeout/connection failure further requests fail fast for this long, doubled for each consecutive failure
-FAILURE_BACKOFF_MAX = 120
+# Entities which are used by other entities (computed battery sensors, device info) and so are polled even when disabled
 
 REQUEST_UPDATE_INTERVAL = UPDATE_INTERVAL
 REQUEST_MIN_SPAN = "min_span"
