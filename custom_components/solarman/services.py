@@ -39,8 +39,8 @@ def _get_param(call: ServiceCall, *keys):
     return next((v for k in keys if (v := call.data.get(k)) is not None), None)
 
 async def _read_registers(call: ServiceCall, code: int):
-    address = _get_param(call, SERVICES_PARAM_ADDRESS, SERVICES_PARAM_REGISTER)
-    count = _get_param(call, SERVICES_PARAM_COUNT, SERVICES_PARAM_QUANTITY)
+    address = call.data.get(SERVICES_PARAM_ADDRESS, call.data.get(SERVICES_PARAM_REGISTER))
+    count = call.data.get(SERVICES_PARAM_COUNT) or call.data.get(SERVICES_PARAM_QUANTITY)
     try:
         if (response := await _get_device(call).execute(code, address, count = count)) is not None:
             for i in range(0, count):
