@@ -88,20 +88,16 @@ class ConfigFlowHandler(ConfigFlow, domain = DOMAIN):
 
     async def _handle_discovery(self, **discovery_info: str | int) -> ConfigFlowResult:
         _LOGGER.debug(f"Solarman found from {"integration" if "serial" in discovery_info else "dhcp"} discovery on {discovery_info["ip"]}")
-        mac = dr.format_mac(discovery_info["mac"])
-        connections = {(dr.CONNECTION_NETWORK_MAC, mac)}
-        ip = discovery_info["ip"]
-        await self.async_set_unique_id(mac)
+        connections = {(dr.CONNECTION_NETWORK_MAC, dr.format_mac(discovery_info["mac"]))}
         for entry in self._async_current_entries():
-            current_ip = str(getipaddress(host)) if (host := entry.options.get(CONF_HOST)) else None
-            if entry.unique_id == mac or (entry.unique_id is None and (((device := dr.async_get(self.hass).async_get_device(connections = connections)) and entry.entry_id == device.primary_config_entry) or current_ip == ip)):
-                changes = {}
-                if entry.unique_id is None:
-                    changes["unique_id"] = mac
-                if ip != IP_ANY and current_ip != ip:
-                    changes["options"] = entry.options | {CONF_HOST: ip}
-                if changes:
-                    self.hass.config_entries.async_update_entry(entry, **changes)
+            if any(connections & device.connections for device in dr.async_entries_for_config_entry(dr.async_get(self.hass), entry.entry_id)):
+                if str(getipaddress(entry.options.get(CONF_HOST))) != discovery_info["ip"] and discovery_info["ip"] != IP_ANY:
+                    self.hass.config_entries.async_update_entry(entry, options = entry.options | {CONF_HOST: discovery_info["ip"]})
+                return self.async_abort(reason = "already_configured_device")
+        for entry in self._async_current_entries():
+            if str(getipaddress(entry.options.get(CONF_HOST))) == discovery_info["ip"]:
+                if device := next((device for device in dr.async_entries_for_config_entry(dr.async_get(self.hass), entry.entry_id) if (DOMAIN, entry.entry_id) in device.identifiers), None):
+                    dr.async_get(self.hass).async_update_device(device.id, new_connections = connections)
                 return self.async_abort(reason = "already_configured_device")
         if self._async_in_progress(include_uninitialized = True):
             raise AbortFlow("already_in_progress")
