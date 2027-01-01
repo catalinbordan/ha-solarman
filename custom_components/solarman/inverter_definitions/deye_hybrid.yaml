@@ -472,6 +472,7 @@ parameters:
         icon: "mdi:battery-plus"
         validation:
           min: 0.1
+          dev: 100
 
       - name: "Total Battery Discharge"
         class: "energy"
@@ -483,6 +484,7 @@ parameters:
         icon: "mdi:battery-minus"
         validation:
           min: 0.1
+          dev: 100
 
       - name: Today Energy Import
         alt: Today Energy Bought
@@ -517,6 +519,7 @@ parameters:
         icon: "mdi:transmission-tower-export"
         validation:
           min: 0.1
+          dev: 100
 
       - name: Total Energy Export
         alt: Total Energy Sold
@@ -528,7 +531,7 @@ parameters:
         registers: [0x0051, 0x0052]
         icon: "mdi:transmission-tower-import"
         validation:
-          min: 0
+          min: 0.1
           dev: 100
 
       - name: "Today Load Consumption"
@@ -549,6 +552,7 @@ parameters:
         registers: [0x0055, 0x0056]
         validation:
           min: 0.1
+          dev: 100
 
       - name: Generator Energy - today
         name_lookup: "io_mode_select"
